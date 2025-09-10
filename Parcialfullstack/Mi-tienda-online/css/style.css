@@ -1,0 +1,471 @@
+/* Variables CSS para fácil personalización */
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #6c757d; /* Gris suave */
+    --accent-color: #28a745; /* Verde para acentos */
+    --text-color: #343a40; /* Gris oscuro para texto */
+    --light-bg: #f8f9fa; /* Fondo claro */
+    --dark-bg: #e9ecef; /* Fondo oscuro alterno */
+    --white: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition-speed: 0.3s ease;
+}
+
+/* Reset básico y tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en enlaces internos */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Encabezado (Header) */
+.main-header {
+    background-color: var(--white);
+    padding: 15px 0;
+    box-shadow: 0 2px 10px var(--shadow-light);
+    position: sticky; /* Header pegajoso */
+    top: 0;
+    z-index: 1000;
+    transition: background-color var(--transition-speed), padding var(--transition-speed);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header .logo {
+    display: flex;
+    align-items: center;
+}
+
+.main-header .logo img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+.main-header .logo h1 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.main-header .logo a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.main-nav .nav-menu {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav .nav-menu li {
+    margin-left: 30px;
+}
+
+.main-nav .nav-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color var(--transition-speed);
+}
+
+.main-nav .nav-menu a::after { /* Efecto de subrayado animado */
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width var(--transition-speed);
+}
+
+.main-nav .nav-menu a:hover::after {
+    width: 100%;
+}
+
+.main-nav .nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+.main-nav .cart-icon {
+    display: flex;
+    align-items: center;
+}
+
+.main-nav .cart-icon i {
+    margin-right: 5px;
+}
+
+.nav-toggle { /* Botón de menú hamburguesa para móviles */
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8em;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+/* Secciones Generales */
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+section h2, section h3 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+/* Sección Hero */
+.hero-section {
+    background: linear-gradient(rgba(0, 123, 255, 0.7), rgba(0, 123, 255, 0.7)), url('../img/hero-bg.jpg') no-repeat center center/cover;
+    color: var(--white);
+    padding: 150px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(108, 117, 125, 0.4);
+}
+
+/* Sección de Productos */
+.products-section {
+    background-color: var(--dark-bg);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-light);
+    padding: 20px;
+    text-align: center;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 200px; /* Altura fija para uniformidad */
+    object-fit: contain; /* Asegura que la imagen se ajuste sin distorsionarse */
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+}
+
+.product-card h4 {
+    font-size: 1.5em;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Sección Sobre Nosotros */
+.about-section {
+    background-color: var(--white);
+}
+
+.about-section p {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    font-size: 1.1em;
+}
+
+/* Sección de Contacto (Formulario) */
+.contact-section {
+    background-color: var(--dark-bg);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-light);
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.error-message {
+    color: #dc3545; /* Rojo para mensajes de error */
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: block; /* Asegura que el mensaje ocupe su propia línea */
+    height: 0; /* Oculta el espacio cuando no hay error */
+    overflow: hidden;
+    transition: height var(--transition-speed), opacity var(--transition-speed);
+    opacity: 0;
+}
+
+.error-message.active {
+    height: auto; /* Muestra el espacio cuando hay error */
+    opacity: 1;
+    margin-top: 5px;
+}
+
+/* Pie de Página (Footer) */
+.main-footer {
+    background-color: var(--text-color);
+    color: var(--white);
+    padding: 50px 0 20px 0;
+    font-size: 0.9em;
+}
+
+.main-footer .footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.main-footer .footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.main-footer .footer-section h4 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.main-footer .footer-section ul {
+    list-style: none;
+}
+
+.main-footer .footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.main-footer .footer-section a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+.main-footer .footer-section a:hover {
+    color: var(--primary-color);
+}
+
+.main-footer .social a {
+    font-size: 1.5em;
+    margin-right: 15px;
+    color: var(--white);
+    transition: color var(--transition-speed);
+}
+
+.main-footer .social a:hover {
+    color: var(--primary-color);
+}
+
+.main-footer .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Media Queries para Responsividad */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-wrap: wrap;
+    }
+
+    .main-nav .nav-menu {
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--white);
+        position: absolute;
+        top: 70px; /* Ajusta según la altura de tu header */
+        left: 0;
+        padding: 20px;
+        box-shadow: 0 5px 10px var(--shadow-light);
+        display: none; /* Oculto por defecto */
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity var(--transition-speed), transform var(--transition-speed);
+    }
+
+    .main-nav .nav-menu.active {
+        display: flex; /* Mostrar cuando está activo */
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .main-nav .nav-menu li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    section h2, section h3 {
+        font-size: 2em;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr; /* Una columna en móviles */
+    }
+
+    .main-footer .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-footer .footer-section {
+        margin-bottom: 20px;
+    }
+
+    .main-footer .social {
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header .logo h1 {
+        font-size: 1.5em;
+    }
+
+    .main-header .logo img {
+        height: 35px;
+    }
+
+    .hero-content h2 {
+        font-size: 2em;
+    }
+}
