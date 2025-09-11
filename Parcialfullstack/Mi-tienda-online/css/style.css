@@ -1,15 +1,16 @@
 /* Variables CSS para fácil personalización */
 :root {
-    --primary-color: #007bff; /* Azul vibrante */
-    --secondary-color: #6c757d; /* Gris suave */
-    --accent-color: #28a745; /* Verde para acentos */
-    --text-color: #343a40; /* Gris oscuro para texto */
-    --light-bg: #f8f9fa; /* Fondo claro */
-    --dark-bg: #e9ecef; /* Fondo oscuro alterno */
-    --white: #ffffff;
+    --primary-color: #393672; /* Lavanda aesthetic */
+    --secondary-color: #d19ab5; /* Rosa aesthetic */
+    --accent-color: #00BFA6; /* Verde menta suave */
+    --text-color: #2D2D2D; /* Gris oscuro */
+    --light-bg: #FDF6F0; /* Fondo beige claro */
+    --dark-bg: #b7dcf5; /* Rosa pálido */
+    --white: #FFFFFF;
     --shadow-light: rgba(0, 0, 0, 0.1);
-    --border-radius: 8px;
+    --border-radius: 12px; /* Bordes más suaves */
     --transition-speed: 0.3s ease;
+    
 }
 
 /* Reset básico y tipografía */
@@ -24,8 +25,13 @@ body {
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--light-bg);
-    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en enlaces internos */
+    scroll-behavior: smooth;
+
+    /* Imagen de fondo global */
+    background: url('https://media.istockphoto.com/id/1328691808/es/vector/degradado-fondo-dise%C3%B1o-vectorial-azul-claro-simple.jpg?s=612x612&w=0&k=20&c=hYQmoitF8xbyzXPDAo8d9c3SagJW18_azNgB-mRcYGo=') no-repeat center center fixed;
+    background-size: cover;
 }
+
 
 .container {
     max-width: 1200px;
@@ -141,14 +147,19 @@ section h2, section h3 {
 
 /* Sección Hero */
 .hero-section {
-    background: linear-gradient(rgba(0, 123, 255, 0.7), rgba(0, 123, 255, 0.7)), url('../img/hero-bg.jpg') no-repeat center center/cover;
+    /* Imagen de fondo centrada y que cubra toda la pantalla */
+    background: url('https://media.istockphoto.com/id/1328691808/es/vector/degradado-fondo-dise%C3%B1o-vectorial-azul-claro-simple.jpg?s=612x612&w=0&k=20&c=hYQmoitF8xbyzXPDAo8d9c3SagJW18_azNgB-mRcYGo=') no-repeat center center;
+    background-size: cover;
     color: var(--white);
     padding: 150px 0;
     display: flex;
     align-items: center;
     justify-content: center;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    height: 100vh;
+    width: 100%;
 }
+
 
 .hero-content h2 {
     font-size: 3.5em;
@@ -179,26 +190,23 @@ section h2, section h3 {
 .btn-primary {
     background-color: var(--primary-color);
     color: var(--white);
-    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(108, 99, 255, 0.3);
 }
-
 .btn-primary:hover {
-    background-color: #0056b3;
+    background-color: #574b90;
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
 }
 
 .btn-secondary {
     background-color: var(--secondary-color);
     color: var(--white);
-    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+    box-shadow: 0 4px 10px rgba(34, 11, 91, 0.3);
+}
+.btn-secondary:hover {
+    background-color: #37048f;
+    transform: translateY(-2px);
 }
 
-.btn-secondary:hover {
-    background-color: #5a6268;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(108, 117, 125, 0.4);
-}
 
 /* Sección de Productos */
 .products-section {
